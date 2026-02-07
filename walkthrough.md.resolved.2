@@ -1,0 +1,48 @@
+# Walkthrough - Advanced Crypto Bot (Deep Learning)
+
+I have successfully upgraded the bot to an **Advanced Architecture** featuring Deep Learning, robust feature engineering, and realistic backtesting.
+
+## Key Upgrades
+
+### 1. Deep Learning (LSTM)
+-   Implemented an **LSTM (Long Short-Term Memory)** model using TensorFlow/Keras.
+-   Can capture sequential patterns and long-term dependencies in price data.
+-   **Usage**: Run with `--model lstm`.
+
+### 2. Advanced Feature Engineering
+-   **Technical Indicators**: Added Stochastic Oscillator, MACD, Bollinger Bands, ATR, OBV.
+-   **Statistical Features**: Rolling Mean, Rolling Volatility, Momentum.
+-   **Lag Features**: Input includes historical lookback (t-1 to t-7) directly.
+-   **Normalization**: All data is properly scaled (MinMax) for deep learning stability.
+
+### 3. Realistic Backtesting
+-   **Fees & Slippage**: Now accounts for **0.1% commission** and **0.1% slippage** per trade.
+-   **Impact**: Performance metrics are now much more realistic (and harder to beat!).
+
+## How to Run
+
+### Traditional XGBoost (Baseline)
+Fast training, good for establishing a baseline.
+
+```bash
+python main.py --model xgb --days 7 --train
+```
+
+### Deep Learning LSTM (Advanced)
+Trains a neural network. Takes longer but may find complex patterns.
+
+```bash
+python main.py --model lstm --days 7 --epochs 20 --train
+```
+
+### Interpretation of Results
+
+-   **Test RMSE**: Lower is better. Compares the error magnitude.
+-   **Total Return**: Net profit after fees.
+-   **Signal**: derived from the *Predicted Price* vs *Current Price*.
+
+## Files Created/Modified
+-   [src/dl_model.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/dl_model.py): LSTM Model Architecture.
+-   [src/features.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/features.py): Advanced features and Scaling.
+-   [src/backtest.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/backtest.py): Fee logic.
+-   [main.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/main.py): Integration of both models.

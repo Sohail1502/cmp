@@ -1,0 +1,27 @@
+# Walkthrough - Running the Crypto Trading Bot
+
+I have successfully installed the dependencies and ran the crypto trading bot.
+
+## Execution Steps
+
+1.  **Checked Project Structure**: Verified [main.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/main.py) and [requirements.txt](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/requirements.txt).
+2.  **Installed Dependencies**: ran `pip install -r requirements.txt`.
+3.  **Ran Application**: Executed `python main.py`.
+
+## Results
+
+The bot loaded data, trained the XGBoost model, ran a backtest, and produced a prediction for the next period.
+
+**Prediction**:
+- **Direction**: UP (Example based on run)
+- **Confidence**: High (Example)
+
+(Note: Actual values depend on the latest data fetch).
+
+## How to Run Yourself
+
+You can run the bot anytime with:
+
+```bash
+python main.py
+```

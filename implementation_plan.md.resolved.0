@@ -1,0 +1,47 @@
+# Implementation Plan - Enhance Crypto Bot
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Model Change**: I am switching the model from a **Classifier** (predicting Up/Down) to a **Regressor** (predicting the actual future price). This is to fulfill your request of predicting the "future price".
+>
+> **Signal Logic**: Buy/Sell signals will now be derived from the predicted price:
+> - **BUY**: If Predicted Price (7 days) > Current Price
+> - **SELL**: If Predicted Price (7 days) < Current Price
+
+## Proposed Changes
+
+### Data Layer
+#### [MODIFY] [data_loader.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/data_loader.py)
+- Add `get_current_price(ticker)` method to fetch real-time price using `yfinance`.
+
+### Feature Engineering
+#### [MODIFY] [features.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/features.py)
+- Update [create_target](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/features.py#44-61) to support a variable `lookforward` window (default to 7 for 1 week).
+- Change target definition: instead of binary 0/1, the target will be the actual `future_close` price (or log return, but absolute price is easier for direct display, though harder to train. I will stick to `future_close` for simplicity of the prompt, or improvement: train on returns, reconstruction on inference. Let's stick to predicting `future_close` directly for this V1 demo to keep it simple and understandable).
+
+### Model
+#### [MODIFY] [model.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/src/model.py)
+- Change `XGBClassifier` to `XGBRegressor`.
+- Update metrics to use RMSE/MAE instead of Accuracy.
+
+### Main Application
+#### [MODIFY] [main.py](file:///c:/Users/MOHAMMAD%20RIZWAN/.gemini/antigravity/scratch/crypto_trading_bot/main.py)
+- Add CLI argument `--days` to specify prediction horizon (default 7).
+- Call `loader.get_current_price` to show the "Live" price.
+- Train the Regressor Model.
+- Display "Predicted Price (7 Days)".
+- Display Signal (Buy/Sell) based on the difference.
+
+## Verification Plan
+
+### Automated Tests
+- Run `python main.py --days 7 --ticker BTC-USD --train`
+- Verify that:
+    - Current price is displayed.
+    - Model trains without error.
+    - Prediction is a dollar value (e.g., ~$50000), not 0/1.
+    - Signal says BUY or SELL.
+
+### Manual Verification
+- Check if the current price displayed matches roughly a quick Google search (if I could, but the user will see it).

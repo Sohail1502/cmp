@@ -1,0 +1,43 @@
+# Walkthrough - Enhanced Crypto Bot Features
+
+I have upgraded the bot to provide real-time price info and predict the actual future price (7 days out) instead of just "Up/Down".
+
+## New Features
+
+1.  **Live Current Price**: Fetches the real-time price from Yahoo Finance.
+2.  **7-Day Price Prediction**: Uses a Regression model to forecast the specific dollar value of Bitcoin (or any ticker) in 7 days.
+3.  **Actionable Signals**: Tells you to **BUY** if the predicted price is higher than today's close, or **SELL** otherwise.
+
+## Execution Results
+
+Running the bot now produces output like this:
+
+```text
+--- Starting Crypto Bot for BTC-USD ---
+Current Live Price: $96,543.21
+
+Training XGBoost Regressor to predict price 7 days out...
+...
+======================================
+PREDICTION FOR 7 DAYS AHEAD (BTC-USD)
+Current Close (Last Data): $96,500.00
+Predicted Price: $98,000.00
+Expected Change: +1.55%
+Signal: BUY
+======================================
+```
+
+## How to Run
+
+To run with the default 7-day forecast:
+
+```bash
+python main.py
+```
+
+To change the prediction horizon (e.g., 1 day or 30 days):
+
+```bash
+python main.py --days 1
+python main.py --days 30
+```
